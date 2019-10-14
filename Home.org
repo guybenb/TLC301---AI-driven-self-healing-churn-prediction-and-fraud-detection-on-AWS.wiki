@@ -1,0 +1,48 @@
+* Welcome to the TLC301---AI-driven-self-healing-churn-prediction-and-fraud-detection-on-AWS 
+
+The financial impact of fraud in any industry is massive. According to the Financial Times article Fraud Costs Telecoms Industry $17bn a Year (paid subscription required), fraud costs the telecommunications industry $17 billion in lost revenues every year.
+
+Fraudsters constantly look for new technologies and devise new techniques. This changes fraud patterns and makes detection difficult. Companies commonly combat this with a rules-based fraud detection system. However, once the fraudsters realize their current techniques or tools are being identified, they quickly find a way around it. Also, rules-based detection systems tend to struggle and slow down with a lot of data. This makes it difficult to detect fraud and act quickly, resulting in loss of revenue.
+
+** Overview
+
+There are several AWS services that implement anomaly detection and could be used to combat fraud, but lets focus on the following three:
+
+   *  Amazon Kinesis Data Analytics
+   *  Amazon SageMaker
+   *  Amazon QuickSight ML Insights
+
+When trying to detect fraud, there are two high-level challenges:
+
+    *Scale*-The amount of data to be analyzed. For example, each call generates a call detail record (CDR) event.            These CDRs include many pieces of information such as originating and terminating phone numbers, and duration of call. Multiply these CDR events times the number of telephone calls placed each day and you can get an idea of the scale that operators must manage.
+
+    *Machine learning knowledge and skill*-The right set of skills to help solve business problems with machine    learning. Developing these skills or hiring qualified data scientists with adequate domain knowledge is not simple.
+
+** Introducing Amazon QuickSight ML Insights
+
+Amazon QuickSight is a fast, cloud-powered BI service that makes it easy for everyone in an organization to get business insights from their data through rich, interactive dashboards. With pay-per-session pricing and a dashboard that can be embedded into your applications, BI is now even more cost-effective and accessible to everyone.
+
+However, as the volume of data that customers generate grows daily, it’s becoming more challenging to harness their data for business insights. This is where machine learning comes in. Amazon is a pioneer in using machine learning to automate and scale various aspects of business analytics in the supply chain, marketing, retail, and finance.
+
+ML Insights integrates proven Amazon technologies into Amazon QuickSight to provide customers with ML-powered insights beyond visualizations.
+
+    * ML-powered anomaly detection to help customers uncover hidden insights by continuously analyzing across billions   of data points.
+    * ML-powered forecasting and what-if analysis to predict key business metrics with point-and-click simplicity.
+    * Auto-narratives to help customers tell the story of their dashboard in a plain-language narrative.
+
+
+In this post, I demonstrate how a Telecom provider with little to no ML expertise can use Amazon QuickSight ML capabilities to detect fraudulent calls.
+Prerequisites
+
+To implement this solution, you need the following resources:
+
+  * Amazon S3 to stage a ‘ribbon’ call detail record sample in a CSV format.
+  * AWS Glue running an ETL job in PySpark.
+  * AWS Glue crawlers to discover the schema of the tables and update the AWS Glue Data Catalog.
+  * Amazon Athena to query the Amazon QuickSight dataset.
+  * Amazon QuickSight to build visualizations and perform anomaly detection using ML Insights.
+
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/19/QuickSightMLInsights1_1.png]]
+
+Diagram of fraudulent call-detecting architecture, using a PySpark script to prepare the data and transform it into Parquet and an AWS Glue crawler to build the AWS Glue Data Catalog.
