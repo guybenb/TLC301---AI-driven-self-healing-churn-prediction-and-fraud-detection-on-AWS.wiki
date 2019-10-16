@@ -82,3 +82,100 @@ Often, SIMs used for this type of fraud are sold or activated in bulk from the s
 You can use this reference to help identify those fields in a CDR.
 
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights2.png]]
+Figure 2: Decoded CDR data, highlighting the relevant fields.
+
+I identified the columns that I need out of 235 columns in the CDR.
+
+Inspecting the raw sample data, I quickly see that it’s missing a header.
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights3.png]]
+
+To make life easier, I converted the raw CSV data, added the column names, and converted to Parquet.
+
+**Discovering the data
+
+In the AWS Glue console, set up a crawler and name it CDR_CRAWLER.
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights4.png]]
+
+Point the crawler to s3://telco-dest-bucket/blog where the Parquet CDR data resides.
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights5.png]]
+
+Next, create a new IAM role to be used by the AWS Glue crawler.
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights6.png]]
+
+For Frequency, leave the default definition of Run on Demand.
+
+Next, choose Add database and define the name of the database. This database contains the table discovered by the AWS Glue crawler.
+
+https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights7.png
+
+choose next and review the crawler settings. When you’re satisfied, choose Finish.
+
+Next, choose Crawlers, select the crawler that you just created (CDR_CRAWLER), and choose Run crawler.
+
+The AWS Glue crawler starts crawling the database. This can take one minute or more to complete.
+
+[[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights8.png]]
+
+When it’s complete, under Data catalog, choose Databases.  You should be able to see the new database created by the AWS Glue crawler. In this case, the name of the database is blog.
+
+To view the tables created under this database, select the relevant database and choose Tables. The crawler’s table also points to the location of the Parquet format CDRs.
+
+To see the table’s schema, select the table created by the crawler.
+
+**Data preparation
+
+You have defined the relevant dimensions to use in the ML model to detect fraud. If you would like to practice with the data preparation part rather than using the existing processed parquet files, you can use a PySpark script that I built earlier using an Amazon SageMaker notebook and an AWS Glue endpoint. The script covers the following tasks:
+
+    * Reduce the dataset and focus only on the relevant columns.
+    * Create a timestamp column, which you need for creating an analysis using Amazon QuickSight.
+    * Transform files from CSV to Parquet for improved performance.
+
+You can run the PySpark script on the raw CSV format of the CDRs that you are using. Here is the location of the raw CSV format:
+
+s3://telco-source-bucket/machine-learning-for-all/v1.0.0/data/cdr-stop/cdr_stop.csv
+
+Here is the PySpark script that I created.
+
+=import sys    
+from awsglue.transforms import *    
+from awsglue.utils import getResolvedOptions    
+from pyspark.context import SparkContext    
+from awsglue.context import GlueContext    
+from awsglue.job import Job    
+import pyspark.sql.functions as fn    
+from awsglue.dynamicframe import DynamicFrame    
+    
+    
+sc = SparkContext.getOrCreate()    
+glueContext = GlueContext(sc)    
+spark = glueContext.spark_session    
+    
+datasource0 = glueContext.create_dynamic_frame.from_catalog(database = "demo_ml", table_name = "cdr_stop_csv", transformation_ctx = "datasource0")    
+#apply mapping from source table to destination , we pick only the relevant columns     
+applymapping1 = ApplyMapping.apply(frame = datasource0, mappings = [("col2", "string", "Accounting_ID", "string"), ("col13", "long", "Call_service_duration", "long"), ("col5", "string", "Start_Time_(MM/DD/YYYY)", "string"), ("col6", "string", "Start_Time_(HH/MM/SSs)", "string"), ("col19", "long", "Calling number", "string"), ("col20", "long", "Called number", "string")], transformation_ctx = "applymapping1")    
+    
+resolvechoice2 = ResolveChoice.apply(frame = applymapping1, choice = "make_struct", transformation_ctx = "resolvechoice2")    
+resolvechoice2.printSchema()    
+    
+resolvechoice3 = ResolveChoice.apply(frame = resolvechoice2, choice = "MATCH_CATALOG", database = "demo_ml", table_name = "cdr_stop_csv", transformation_ctx = "resolvechoice3")    
+resolvechoice3.printSchema()    
+    
+customDF = resolvechoice3.toDF()    
+#create timestamp column    
+customDF = customDF.withColumn('timestamp', fn.concat(fn.col("Start_Time_(MM/DD/YYYY)"),fn.lit(" "),fn.col("Start_Time_(HH/MM/SSs)")))    
+    
+#create timestamp2 column which is a substring of timestamp column    
+customDF = customDF.withColumn('timestamp2',fn.substring(fn.col("timestamp"),1,19))    
+#create Date column     
+customDF =customDF.withColumn("Date",fn.unix_timestamp(fn.col("timestamp2"),"MM/dd/yyyy HH:mm:ss").cast("timestamp"))    
+    
+#remove temporary fields     
+customDF = customDF.drop('timestamp','timestamp2')    
+    
+customDynamicFrame = DynamicFrame.fromDF(customDF, glueContext, "customDF_df")    
+#transform to parquet format and land in S3 path    
+datasink4 = glueContext.write_dynamic_frame.from_options(frame = customDynamicFrame, connection_type = "s3", connection_options = {"path": "s3://telco-dest-bucket/blog/"}, format = "parquet", transformation_ctx = "datasink4")    =
