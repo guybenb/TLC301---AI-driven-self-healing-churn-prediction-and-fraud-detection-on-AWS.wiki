@@ -126,7 +126,7 @@ To view the tables created under this database, select the relevant database and
 
 To see the table’s schema, select the table created by the crawler.
 
-**Data preparation
+** Data preparation
 
 You have defined the relevant dimensions to use in the ML model to detect fraud. If you would like to practice with the data preparation part rather than using the existing processed parquet files, you can use a PySpark script that I built earlier using an Amazon SageMaker notebook and an AWS Glue endpoint. The script covers the following tasks:
 
@@ -140,7 +140,7 @@ s3://telco-source-bucket/machine-learning-for-all/v1.0.0/data/cdr-stop/cdr_stop.
 
 Here is the PySpark script that I created.
 
-=import sys    
+= import sys    
 from awsglue.transforms import *    
 from awsglue.utils import getResolvedOptions    
 from pyspark.context import SparkContext    
@@ -178,4 +178,4 @@ customDF = customDF.drop('timestamp','timestamp2')
     
 customDynamicFrame = DynamicFrame.fromDF(customDF, glueContext, "customDF_df")    
 #transform to parquet format and land in S3 path    
-datasink4 = glueContext.write_dynamic_frame.from_options(frame = customDynamicFrame, connection_type = "s3", connection_options = {"path": "s3://telco-dest-bucket/blog/"}, format = "parquet", transformation_ctx = "datasink4")    =
+datasink4 = glueContext.write_dynamic_frame.from_options(frame = customDynamicFrame, connection_type = "s3", connection_options = {"path": "s3://telco-dest-bucket/blog/"}, format = "parquet", transformation_ctx = "datasink4")  =
