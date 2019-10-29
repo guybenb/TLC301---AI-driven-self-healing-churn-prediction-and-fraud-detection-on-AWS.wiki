@@ -42,7 +42,8 @@ between the queues .
 lambda function code:
 
 
-```import os
+```python
+import os
 import io
 import boto3
 import json
