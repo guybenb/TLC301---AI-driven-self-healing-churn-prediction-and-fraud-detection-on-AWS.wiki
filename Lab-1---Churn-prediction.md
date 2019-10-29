@@ -24,20 +24,19 @@
 *deploy an endpoint
 
 
+### create a lambda which will invoke the sagemaker endpoint
 
-### integrate your Churn Prediction endpoint with Amazon connect
+* go to the lambda console
+* create a new lambda function
+* select python runtime
+* make sure your lambda function has permission to invoke sagemaker endpoint 
+* copy the lambda function to the console 
+* save 
+the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
 
-we would like to create an amazon connect instance which will have 2 agent queues:
+as you can see below we have hardcoded in this example the customer data which should invoke the endpoint returning
 
-1. basic queue
-1. expert queue
-
-the logic is that whenever there is an incoming call in real time there is a lambda function which triggers the churn prediction endpoint based on the customer data and according to the result (churn/not churn) the call will be routed 
-between the queues .
-
-
-![image](https://user-images.githubusercontent.com/39404214/67765067-2ad70c00-fa43-11e9-8918-477b83cd93c7.png)
-
+'Churn'
 
 lambda function code:
 
@@ -59,4 +58,20 @@ def lambda_handler(event, context):
     response = runtime.invoke_endpoint(EndpointName='xgboost-2019-03-22-11-38-32-449',
                                        ContentType='text/csv',
                                        Body=payload)```
+
+
+### integrate your Churn Prediction endpoint with Amazon connect
+
+we would like to create an amazon connect instance which will have 2 agent queues:
+
+1. basic queue
+1. expert queue
+
+the logic is that whenever there is an incoming call in real time there is a lambda function which triggers the churn prediction endpoint based on the customer data and according to the result (churn/not churn) the call will be routed 
+between the queues .
+
+
+![image](https://user-images.githubusercontent.com/39404214/67765067-2ad70c00-fa43-11e9-8918-477b83cd93c7.png)
+
+
 
