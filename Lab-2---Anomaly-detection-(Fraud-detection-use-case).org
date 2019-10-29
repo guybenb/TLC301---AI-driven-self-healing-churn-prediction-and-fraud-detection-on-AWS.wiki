@@ -15,6 +15,7 @@ When trying to detect fraud, there are two high-level challenges:
 
     *Machine learning knowledge and skill*-The right set of skills to help solve business problems with machine    learning. Developing these skills or hiring qualified data scientists with adequate domain knowledge is not simple.
 
+
 **** Introducing Amazon QuickSight ML Insights
 
 Amazon QuickSight is a fast, cloud-powered BI service that makes it easy for everyone in an organization to get business insights from their data through rich, interactive dashboards. With pay-per-session pricing and a dashboard that can be embedded into your applications, BI is now even more cost-effective and accessible to everyone.
@@ -123,6 +124,8 @@ To view the tables created under this database, select the relevant database and
 
 To see the table’s schema, select the table created by the crawler.
 
+
+
 **** Data preparation
 
 You have defined the relevant dimensions to use in the ML model to detect fraud. If you would like to practice with the data preparation part rather than using the existing processed parquet files, you can use a PySpark script that I built earlier using an Amazon SageMaker notebook and an AWS Glue endpoint. The script covers the following tasks:
@@ -171,6 +174,9 @@ datasink4 = glueContext.write_dynamic_frame.from_options(frame = customDynamicFr
 
 The dataset has been cataloged in AWS Glue Data Catalog and is queryable using Athena.
 
+
+
+
 ** Amazon QuickSight and anomaly detection
 
 Next, build out anomaly detection using Amazon QuickSight. To get started, follow these steps.
@@ -182,6 +188,7 @@ Next, build out anomaly detection using Amazon QuickSight. To get started, follo
 1.     click on create data source
 1.     select from the drop down list the relevant database and table that were created by the AWS Glue crawlers and click on select
 1.     select directly query your data and click visualize
+
 
 **** Visualizing the data using Amazon QuickSight
 
