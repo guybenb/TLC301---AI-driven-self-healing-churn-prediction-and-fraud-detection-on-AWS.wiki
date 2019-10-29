@@ -13,7 +13,9 @@ in
 
 ![image](https://user-images.githubusercontent.com/39404214/67757313-7a154080-fa33-11e9-92be-3e714c42db9c.png)
 
-*inspect the sample dataset :
+*inspect your sample dataset :
+
+![image](https://user-images.githubusercontent.com/39404214/67757613-0fb0d000-fa34-11e9-9939-2f6e67c9d94b.png)
 
 
 
