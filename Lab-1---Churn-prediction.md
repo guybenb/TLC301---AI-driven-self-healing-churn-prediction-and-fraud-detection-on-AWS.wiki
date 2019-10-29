@@ -42,7 +42,7 @@ between the queues .
 lambda function code:
 
 
-'''import os
+```import os
 import io
 import boto3
 import json
@@ -57,6 +57,5 @@ def lambda_handler(event, context):
     print(payload)
     response = runtime.invoke_endpoint(EndpointName='xgboost-2019-03-22-11-38-32-449',
                                        ContentType='text/csv',
-                                       Body=payload)'''
-
+                                       Body=payload)```
 
