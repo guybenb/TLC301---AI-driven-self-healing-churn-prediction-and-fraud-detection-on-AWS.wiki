@@ -57,7 +57,8 @@ def lambda_handler(event, context):
     print(payload)
     response = runtime.invoke_endpoint(EndpointName='xgboost-2019-03-22-11-38-32-449',
                                        ContentType='text/csv',
-                                       Body=payload)```
+                                       Body=payload)
+```
 
 
 ### integrate your Churn Prediction endpoint with Amazon connect
