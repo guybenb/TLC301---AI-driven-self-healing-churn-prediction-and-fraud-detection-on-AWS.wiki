@@ -17,6 +17,13 @@ in
 
 ![image](https://user-images.githubusercontent.com/39404214/67757613-0fb0d000-fa34-11e9-9939-2f6e67c9d94b.png)
 
+*go through the notebook examine the data and walk through the instructions .
+
+*train your model 
+
+*deploy an endpoint
+
+
 
 
 
