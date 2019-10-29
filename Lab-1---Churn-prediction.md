@@ -1,4 +1,18 @@
+in
+
 * login to AWS Console 
 * in the search bar enter 'sagemaker' and select 'Amazon SageMaker'
 * click on on 'notebook instances' and create a notebook instance
-* go head a create a sagemaker notebook instance select ml.t2.medium as your notebook instance type .
+* go ahead a create a sagemaker notebook instance select ml.t2.medium as your notebook instance type .
+* open the sagemaker notebook instance you have created 
+* go to 'SageMaker Examples'
+* click on 'Introduction to Applying Machine Learning'
+* click on use next to 'xgboost_customer_churn.ipynb'
+* go through the sagemaker notebook
+* point to your S3 bucket 
+
+
+
+
+
+
