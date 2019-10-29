@@ -42,5 +42,21 @@ between the queues .
 lambda function code:
 
 
+import os
+import io
+import boto3
+import json
+import csv
+# grab environment variables
+#ENDPOINT_NAME = os.environ['ENDPOINT_NAME']
+runtime= boto3.client('runtime.sagemaker')
+def lambda_handler(event, context):
+    print("Received event: " + json.dumps(event, indent=2))
+    data = json.loads(json.dumps(event))
+    payload ="0,47,28,141.3,94,168.0,108,113.5,84,7.8,2,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0"
+    print(payload)
+    response = runtime.invoke_endpoint(EndpointName='xgboost-2019-03-22-11-38-32-449',
+                                       ContentType='text/csv',
+                                       Body=payload)
 
 
