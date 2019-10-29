@@ -11,6 +11,10 @@ in
 * go through the sagemaker notebook
 * point to your S3 bucket 
 
+![image](https://user-images.githubusercontent.com/39404214/67757313-7a154080-fa33-11e9-92be-3e714c42db9c.png)
+
+*inspect the sample dataset :
+
 
 
 
