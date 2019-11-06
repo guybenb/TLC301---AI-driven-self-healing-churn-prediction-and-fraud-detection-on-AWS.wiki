@@ -62,7 +62,7 @@ As you can see, there are a lot of values here. Most of them are not relevant fo
 
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/19/CDR.png]]
 
-**** Revenue shared fraud
+**** Revenue shared fraud - a fraud use  case
 
 Revenue shared fraud is one of the most common fraud schemes threatening the telecom industry today. It involves using fraudulent or stolen numbers to repeatedly call a premium rate B-number, who then shares the cash generated with the fraudster.
 
@@ -70,12 +70,15 @@ Say that you’d like to detect national and international revenue share fraud u
 
 One SIM may make short test calls to a variety of B-numbers as a precursor to the fraud itself, which most often happens when the risk of detection is lowest, for example, Friday night, weekends, or holidays. Conference calling may be used to make several concurrent calls from one A-number.
 
-Often, SIMs used for this type of fraud are sold or activated in bulk from the same distributor or group of distributors. SIMs could be topped up using fraudulent online or IVR payments, such as using stolen credit card numbers. Both PAYG credit and bundles may be used.Based on the above use case, the following pieces of information are most relevant to detecting fraud.
+Often, SIMs used for this type of fraud are sold or activated in bulk from the same distributor or group of distributors. SIMs could be topped up using fraudulent online or IVR payments, such as using stolen credit card numbers. Both PAYG credit and bundles may be used.
+
+
+Based on the above use case, the following pieces of information are most relevant to detecting fraud.
 
     * Call duration
     * Calling number (A number)
-    *  Called number (B number)
-    *  Start time of the call
+    * Called number (B number)
+    * Start time of the call
     * Accounting ID
 
 You can use this reference to help identify those fields in a CDR.
