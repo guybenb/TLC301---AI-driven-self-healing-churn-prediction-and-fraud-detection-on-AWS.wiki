@@ -3,27 +3,37 @@
 * login to AWS Console 
 * in the search bar enter 'sagemaker' and select 'Amazon SageMaker'
 * click on on 'notebook instances' and create a notebook instance
-* go ahead a create a sagemaker notebook instance select ml.t2.medium as your notebook instance type .
-* open the sagemaker notebook instance you have created 
-* go to 'SageMaker Examples'
+* enter a name for your notebook instance
+* select ml.m5.xlarge as your notebook instance type .
+![image](https://user-images.githubusercontent.com/39404214/68397160-a420de00-016a-11ea-89b1-8ba341c0809e.png)
+* go ahead and click on 'Create notebook instance'
+
+![image](https://user-images.githubusercontent.com/39404214/68397601-5eb0e080-016b-11ea-864d-df6f376cfec7.png)
+* under 'notebook instance' once your instance status will show 'InService' , click on 'OpenJupyter' under Actions
+![image](https://user-images.githubusercontent.com/39404214/68397725-8bfd8e80-016b-11ea-88af-1f6a8e391bd1.png)
+* click on the 'SageMaker Examples' tab
 * click on 'Introduction to Applying Machine Learning'
-* click on use next to 'xgboost_customer_churn.ipynb'
+* click on the'use' button next to 'xgboost_customer_churn.ipynb'
+![image](https://user-images.githubusercontent.com/39404214/68398082-17771f80-016c-11ea-95dc-186cbe95e8bd.png)
 * go through the sagemaker notebook
-* point to your S3 bucket 
+* point to your S3 bucket where the sample dataset will be downloaded to .
 
-![image](https://user-images.githubusercontent.com/39404214/67757313-7a154080-fa33-11e9-92be-3e714c42db9c.png)
+![image](https://user-images.githubusercontent.com/39404214/68398323-7472d580-016c-11ea-8f08-2d0777698fc9.png)
 
-*inspect your sample dataset :
+*you can now click on the 'Cell' tab and then select 'Run All' :
 
-![image](https://user-images.githubusercontent.com/39404214/67757613-0fb0d000-fa34-11e9-9939-2f6e67c9d94b.png)
-
-*go through the notebook examine the data and walk through the instructions .
-
-*train your model 
+![image](https://user-images.githubusercontent.com/39404214/68398566-dfbca780-016c-11ea-997b-618a304a4a3d.png)
 
 
 
-*deploy an endpoint
+*go through the notebook examine the the different steps:
+
+1. data exploration
+1. model training
+1. endpoint deployment 
+
+
+
 
 
 ### create a lambda which will invoke the sagemaker endpoint
