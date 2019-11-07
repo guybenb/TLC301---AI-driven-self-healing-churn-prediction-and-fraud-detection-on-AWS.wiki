@@ -5,7 +5,8 @@
 * click on on 'notebook instances' and create a notebook instance
 * enter a name for your notebook instance
 * select ml.m5.xlarge as your notebook instance type .
-![image](https://user-images.githubusercontent.com/39404214/68397160-a420de00-016a-11ea-89b1-8ba341c0809e.png)
+![image](https://user-images.githubusercontent.com/39404214/68408100-aab85100-017c-11ea-927a-9b29a37dc495.png)
+
 * go ahead and click on 'Create notebook instance'
 
 ![image](https://user-images.githubusercontent.com/39404214/68397601-5eb0e080-016b-11ea-864d-df6f376cfec7.png)
