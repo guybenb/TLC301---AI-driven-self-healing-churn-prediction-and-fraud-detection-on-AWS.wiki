@@ -4,7 +4,9 @@
 * in the search bar enter 'sagemaker' and select 'Amazon SageMaker'
 * click on on 'notebook instances' and create a notebook instance
 * enter a name for your notebook instance
-* select ml.m5.xlarge as your notebook instance type .
+* select ml.m5.xlarge as your notebook instance type 
+* under 'IAM role' create a new role 
+* select 'Any S3 bucket' and click create new role
 ![image](https://user-images.githubusercontent.com/39404214/68408100-aab85100-017c-11ea-927a-9b29a37dc495.png)
 
 * go ahead and click on 'Create notebook instance'
@@ -16,6 +18,7 @@
 * click on 'Introduction to Applying Machine Learning'
 * click on the'use' button next to 'xgboost_customer_churn.ipynb'
 ![image](https://user-images.githubusercontent.com/39404214/68398082-17771f80-016c-11ea-95dc-186cbe95e8bd.png)
+* select 
 * go through the sagemaker notebook
 * point to your S3 bucket where the sample dataset will be downloaded to .
 
@@ -41,7 +44,9 @@
 
 * go to the lambda console
 * create a new lambda function
-* select python runtime
+* select 'author from scratch'
+* give a name for your lambda function
+* select python 3.7 runtime
 * make sure your lambda function has permission to invoke sagemaker endpoint 
 * copy the lambda function to the console 
 * save 
