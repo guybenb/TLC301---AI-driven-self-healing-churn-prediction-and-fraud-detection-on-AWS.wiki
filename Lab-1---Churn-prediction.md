@@ -75,7 +75,6 @@ the payload will contain the customer sample in a CSV format which we will 'inje
 
 as you can see below we have hard-coded in this example the customer data which should invoke the endpoint returning 'Churn'
 
-lambda function code:
 
 
 
