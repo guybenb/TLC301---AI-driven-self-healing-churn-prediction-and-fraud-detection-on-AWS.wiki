@@ -48,14 +48,7 @@
 * give a name for your lambda function
 * select python 3.7 runtime
 * make sure your lambda function has permission to invoke sagemaker endpoint 
-* copy the lambda function to the console 
-* save 
-
-the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
-
-as you can see below we have hard-coded in this example the customer data which should invoke the endpoint returning 'Churn'
-
-lambda function code:
+* copy the following lambda function to the console:
 
 
 ```python
@@ -76,6 +69,15 @@ def lambda_handler(event, context):
                                        ContentType='text/csv',
                                        Body=payload)
 ```
+* save 
+
+the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
+
+as you can see below we have hard-coded in this example the customer data which should invoke the endpoint returning 'Churn'
+
+lambda function code:
+
+
 
 
 ### integrate your Churn Prediction endpoint with Amazon connect
