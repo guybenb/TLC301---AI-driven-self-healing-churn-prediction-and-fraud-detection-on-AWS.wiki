@@ -1,3 +1,39 @@
+###  what are we trying to do ?
+
+in this lab we are going to build,train and deploy  a churn prediction model using [Amazon SageMaker ](https://aws.amazon.com/sagemaker/).
+
+we will then use [AWS Lambda](https://aws.amazon.com/lambda/) the invoke the Churn prediction endpoint that we had deployed 
+
+###  what can i actually do with that Churn prediction endpoint ?
+
+Great question!
+
+we will then look on one use case where we have  an [Amazon Connect ](https://aws.amazon.com/connect/) instance.
+
+we will deploy a simple call flow , and use the lambda function that we created in order to trigger the endpoint we created.
+
+the result 'Churn' /'no Churn' , will be used to decide to which queue shall we route the customer to - Expert/standard Queue. 
+
+###  do i need to have any machine learning knowledge in order to complete this lab ?
+
+absolutely no, all you need to do is follow the lab guide ,ask questions when you have doubt and enjoy the workshop! 
+
+
+## solution architecture:
+
+in the below diagram you can see a demo that we have built for an 'Agent Dashboard' which is using different AWS 
+Services to do real time transcription and sentiment analytics and then visualize that to an agent .
+
+it will also route the call to a Expert/Default queue once there is an incoming call using a churn prediction endpoint,and this is what we are going to implement in this lab.
+ 
+
+
+
+![image](https://user-images.githubusercontent.com/39404214/69582159-e4d48000-0fcf-11ea-8fa8-b8924e319f98.png)
+
+ 
+
+
 ### build,train and deploy a churn prediction model using Amazon SageMaker
 
 * login to AWS Console 
