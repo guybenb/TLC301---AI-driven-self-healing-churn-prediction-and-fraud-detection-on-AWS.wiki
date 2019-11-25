@@ -86,13 +86,13 @@ You can use this reference to help identify those fields in a CDR.
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights2.png]]
 Figure 2: Decoded CDR data, highlighting the relevant fields.
 
-I identified the columns that I need out of 235 columns in the CDR.
+We identified the columns that we need out of 235 columns in the CDR.
 
-Inspecting the raw sample data, I quickly see that it’s missing a header.
+Inspecting the raw sample data, We quickly see that it’s missing a header.
 
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights3.png]]
 
-To make life easier, I converted the raw CSV data, added the column names, and converted to Parquet.
+To make life easier, We converted the raw CSV data, added the column names, and converted to Parquet.
 
 **** Discovering the data
 
@@ -129,58 +129,6 @@ To view the tables created under this database, select the relevant database and
 To see the table’s schema, select the table created by the crawler.
 
 
-
-**** Data preparation
-
-You have defined the relevant dimensions to use in the ML model to detect fraud. If you would like to practice with the data preparation part rather than using the existing processed parquet files, you can use a PySpark script that I built earlier using an Amazon SageMaker notebook and an AWS Glue endpoint. The script covers the following tasks:
-
-    * Reduce the dataset and focus only on the relevant columns.
-    * Create a timestamp column, which you need for creating an analysis using Amazon QuickSight.
-    * Transform files from CSV to Parquet for improved performance.
-
-You can run the PySpark script on the raw CSV format of the CDRs that you are using. Here is the location of the raw CSV format:
-
-s3://telco-source-bucket/machine-learning-for-all/v1.0.0/data/cdr-stop/cdr_stop.csv
-
-Here is the PySpark script that I created.
-```python
-import sys    
-from awsglue.transforms import *    
-from awsglue.utils import getResolvedOptions    
-from pyspark.context import SparkContext    
-from awsglue.context import GlueContext    
-from awsglue.job import Job    
-import pyspark.sql.functions as fn    
-from awsglue.dynamicframe import DynamicFrame
-sc = SparkContext.getOrCreate()    
-glueContext = GlueContext(sc)    
-spark = glueContext.spark_session    
-datasource0 = glueContext.create_dynamic_frame.from_catalog(database = "demo_ml", table_name = "cdr_stop_csv", transformation_ctx = "datasource0")    
-#apply mapping from source table to destination , we pick only the relevant columns     
-applymapping1 = ApplyMapping.apply(frame = datasource0, mappings = [("col2", "string", "Accounting_ID", "string"), ("col13", "long", "Call_service_duration", "long"), ("col5", "string", "Start_Time_(MM/DD/YYYY)", "string"), ("col6", "string", "Start_Time_(HH/MM/SSs)", "string"), ("col19", "long", "Calling number", "string"), ("col20", "long", "Called number", "string")], transformation_ctx = "applymapping1")        
-resolvechoice2 = ResolveChoice.apply(frame = applymapping1, choice = "make_struct", transformation_ctx = "resolvechoice2")    
-resolvechoice2.printSchema()       
-resolvechoice3 = ResolveChoice.apply(frame = resolvechoice2, choice = "MATCH_CATALOG", database = "demo_ml", table_name = "cdr_stop_csv", transformation_ctx = "resolvechoice3")    
-resolvechoice3.printSchema()    
-customDF = resolvechoice3.toDF()    
-#create timestamp column    
-customDF = customDF.withColumn('timestamp', fn.concat(fn.col("Start_Time_(MM/DD/YYYY)"),fn.lit(" "),fn.col("Start_Time_(HH/MM/SSs)")))        
-#create timestamp2 column which is a substring of timestamp column    
-customDF = customDF.withColumn('timestamp2',fn.substring(fn.col("timestamp"),1,19))    
-#create Date column     
-customDF =customDF.withColumn("Date",fn.unix_timestamp(fn.col("timestamp2"),"MM/dd/yyyy HH:mm:ss").cast("timestamp"))        
-#remove temporary fields     
-customDF = customDF.drop('timestamp','timestamp2')       
-customDynamicFrame = DynamicFrame.fromDF(customDF, glueContext, "customDF_df")    
-#transform to parquet format and land in S3 path    
-datasink4 = glueContext.write_dynamic_frame.from_options(frame = customDynamicFrame, connection_type = "s3", connection_options = {"path": "s3://telco-dest-bucket/blog/"}, format = "parquet", transformation_ctx = "datasink4")  
-```
-
-The dataset has been cataloged in AWS Glue Data Catalog and is queryable using Athena.
-
-
-
-
 ** Amazon QuickSight and anomaly detection
 
 Next, build out anomaly detection using Amazon QuickSight. To get started, follow these steps.
@@ -208,13 +156,13 @@ The x-axis is the timestamp. By default, it’s based on the aggregates of one d
 
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights10.png]]
 
-Because I currently define the timestamp to look on one-day aggregations, the call duration is a sum of all call durations from all call records within a day. I can begin the search by looking for days where the total call duration is high.
+Because We currently define the timestamp to look on one-day aggregations, the call duration is a sum of all call durations from all call records within a day. We can begin the search by looking for days where the total call duration is high.
 **** Anomaly detection
 
 Now look at how to start using the ML insights anomaly detection feature.
 
   1.   On the top of the Insights panel, choose Add anomaly to sheet. This creates an insights visual for anomaly detection.
-1.     On the top of the screen, choose Field Wells and add at least one field to the Categories, as in the following example. I added the calling/called number, as those become relevant for fraud use cases; for example, one A-number calling multiple B-numbers or multiple A-numbers calling B-numbers.
+1.     On the top of the screen, choose Field Wells and add at least one field to the Categories, as in the following example. We added the calling/called number, as those become relevant for fraud use cases; for example, one A-number calling multiple B-numbers or multiple A-numbers calling B-numbers.
 [[https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2019/06/18/QuickSightMLInsights11.png]]
 
 The categories represent the dimensional values by which Amazon QuickSight splits the metric. For example, you can analyze anomalies on sales across all product categories and product SKUs—assuming there are 10 product categories, each with 10 product SKUs. Amazon QuickSight splits the metric by the 100 unique combinations and runs anomaly detection on each of the split metric.
@@ -223,7 +171,7 @@ The categories represent the dimensional values by which Amazon QuickSight split
 
 
     * Analyze all combinations of these categories—By default, if you have selected three categories, Amazon QuickSight runs anomaly detection on the following combinations hierarchically: A, AB, ABC. If you select this option, QuickSight analyzes all combinations: A, AB, ABC, BC, AC. If your data is not hierarchical, check this option.
-    * Schedule—Set this option to run anomaly detection on your data hourly, daily, weekly, or monthly, depending on your data and needs. For Start schedule on and Timezone, enter values and choose OK.Important: The schedule does not take effect until you publish the analysis as a dashboard. Within the analysis, you have the option to run the anomaly detection manually (without the schedule).Contribution analysis on anomaly – You can select up to four additional dimensions for Amazon QuickSight to analyze the top contributors when an anomaly is detected. For example, Amazon QuickSight can show you the top customers that contributed to a spike in sale. In my current example, I added one additional dimension: the accounting ID. If you think about a telecom fraud case, you can also consider fields like charging time or cell ID as additional dimensions.
+    * Schedule—Set this option to run anomaly detection on your data hourly, daily, weekly, or monthly, depending on your data and needs. For Start schedule on and Timezone, enter values and choose OK.Important: The schedule does not take effect until you publish the analysis as a dashboard. Within the analysis, you have the option to run the anomaly detection manually (without the schedule).Contribution analysis on anomaly – You can select up to four additional dimensions for Amazon QuickSight to analyze the top contributors when an anomaly is detected. For example, Amazon QuickSight can show you the top customers that contributed to a spike in sale. In my current example, We added one additional dimension: the accounting ID. If you think about a telecom fraud case, you can also consider fields like charging time or cell ID as additional dimensions.
 
 1. After setting the configuration, choose Run Now to execute the job manually, which includes the “Detecting anomalies… This may take a while…” message. Depending on the size of your dataset, this may take a few minutes or up to an hour.
 1. When the anomaly detection job is complete, any anomalies are called out in the insights visual. By default, only the top anomalies for the latest time period in the data are shown in the insights visuals.
