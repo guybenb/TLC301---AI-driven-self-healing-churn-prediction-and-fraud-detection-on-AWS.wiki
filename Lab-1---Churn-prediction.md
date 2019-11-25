@@ -29,7 +29,7 @@ it will also route the call to a Expert/Default queue once there is an incoming 
 
 
 
-![image](https://user-images.githubusercontent.com/39404214/69582159-e4d48000-0fcf-11ea-8fa8-b8924e319f98.png)
+![image](https://user-images.githubusercontent.com/39404214/69583427-c8861280-0fd2-11ea-9cab-b27f69829613.png)
 
  
 
@@ -109,7 +109,7 @@ def lambda_handler(event, context):
 
 the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
 
-as you can see below we have hard-coded in this example the customer data which should invoke the endpoint returning 'Churn'
+as you can see above we have hard-coded in this example the customer data which should invoke the endpoint returning 'Churn'
 
 
 
