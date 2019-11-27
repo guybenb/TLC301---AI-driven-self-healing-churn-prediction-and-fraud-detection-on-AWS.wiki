@@ -105,6 +105,8 @@ def lambda_handler(event, context):
                                        ContentType='text/csv',
                                        Body=payload)
 ```
+
+* click on 'create function'
 * save 
 
 the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
