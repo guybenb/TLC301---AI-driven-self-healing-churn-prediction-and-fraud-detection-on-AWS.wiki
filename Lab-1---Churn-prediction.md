@@ -127,7 +127,11 @@ we would like to create an amazon connect instance which will have 2 agent queue
 the logic is that whenever there is an incoming call in real time there is a lambda function which triggers the churn prediction endpoint based on the customer data and according to the result (churn/not churn) the call will be routed 
 between the queues .
 
-we would create a  [Connect contact flows](https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html)
+we would create a  [Connect contact flows](https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html).
+
+after creating an amazon connect instance , you can then import a contact flow we have created before the workshop).
+once you have imported the contact flow , you can then point to your lambda function .
+next step will be to generate an incoming call and observe how the call is being routed to an expert queue.
 
 ![image](https://user-images.githubusercontent.com/39404214/67765067-2ad70c00-fa43-11e9-8918-477b83cd93c7.png)
 
