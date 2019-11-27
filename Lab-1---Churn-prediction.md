@@ -66,13 +66,13 @@ it will also route the call to a Expert/Default queue once there is an incoming 
 
 
 
-go through the notebook and examine the the different steps:
+go through the notebook and examine the different steps:
 
 1. data exploration
 1. model training
-1. endpoint deployment 
+1. Host
 
-
+once the model will be deployed and an endpoint will be created , we can move to the next stage.
 
 
 
