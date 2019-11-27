@@ -84,8 +84,8 @@ once the model will be deployed and an endpoint will be created , we can move to
 * give a name for your lambda function
 * select python 3.7 runtime
 * make sure your lambda function has permission to invoke sagemaker endpoint 
+![image](https://user-images.githubusercontent.com/39404214/69729998-2fb0dd80-111f-11ea-86b3-1c673e48d3a3.png)
 * copy the following lambda function to the console:
-
 
 ```python
 import os
