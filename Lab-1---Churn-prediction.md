@@ -85,6 +85,7 @@ once the model will be deployed and an endpoint will be created , we can move to
 * select python 3.7 runtime
 * make sure your lambda function has permission to invoke sagemaker endpoint 
 ![image](https://user-images.githubusercontent.com/39404214/69729998-2fb0dd80-111f-11ea-86b3-1c673e48d3a3.png)
+* click on 'create function'
 * copy the following lambda function to the console:
 
 ```python
@@ -106,7 +107,6 @@ def lambda_handler(event, context):
                                        Body=payload)
 ```
 
-* click on 'create function'
 * save 
 
 the payload will contain the customer sample in a CSV format which we will 'inject' into the endpoint .
