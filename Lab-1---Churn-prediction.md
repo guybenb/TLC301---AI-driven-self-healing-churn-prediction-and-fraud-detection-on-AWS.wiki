@@ -117,7 +117,7 @@ as you can see above we have hard-coded in this example the customer data which 
 
 
 
-### integrate your Churn Prediction endpoint with Amazon connect
+### integrate your Churn Prediction endpoint with Amazon connect ( optional)
 
 we would like to create an amazon connect instance which will have 2 agent queues:
 
@@ -127,6 +127,7 @@ we would like to create an amazon connect instance which will have 2 agent queue
 the logic is that whenever there is an incoming call in real time there is a lambda function which triggers the churn prediction endpoint based on the customer data and according to the result (churn/not churn) the call will be routed 
 between the queues .
 
+we would create a  [Connect contact flows](https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html)
 
 ![image](https://user-images.githubusercontent.com/39404214/67765067-2ad70c00-fa43-11e9-8918-477b83cd93c7.png)
 
